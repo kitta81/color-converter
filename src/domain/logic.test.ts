@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import { formatRgb, isValidComponent, normalizeHex, parseHex, rgbToHex } from './logic';
+
+describe('parseHex', () => {
+  it('#RRGGBB を RGB に変換する', () => {
+    expect(parseHex('#1971c2')).toEqual({ r: 25, g: 113, b: 194 });
+    expect(parseHex('#000000')).toEqual({ r: 0, g: 0, b: 0 });
+    expect(parseHex('#ffffff')).toEqual({ r: 255, g: 255, b: 255 });
+  });
+
+  it('#RGB の短縮形を展開する', () => {
+    expect(parseHex('#f00')).toEqual({ r: 255, g: 0, b: 0 });
+    expect(parseHex('#0aB')).toEqual({ r: 0, g: 170, b: 187 });
+  });
+
+  it('# 省略・大文字・前後空白を許容する', () => {
+    expect(parseHex('1971C2')).toEqual({ r: 25, g: 113, b: 194 });
+    expect(parseHex('  #1971c2  ')).toEqual({ r: 25, g: 113, b: 194 });
+  });
+
+  it('不正な形式は null', () => {
+    expect(parseHex('')).toBeNull();
+    expect(parseHex('#12')).toBeNull();
+    expect(parseHex('#1234')).toBeNull();
+    expect(parseHex('#12345')).toBeNull();
+    expect(parseHex('#1234567')).toBeNull();
+    expect(parseHex('#gggggg')).toBeNull();
+    expect(parseHex('red')).toBeNull();
+  });
+});
+
+describe('rgbToHex / normalizeHex', () => {
+  it('RGB を #rrggbb に変換する（0埋め・小文字）', () => {
+    expect(rgbToHex(25, 113, 194)).toBe('#1971c2');
+    expect(rgbToHex(0, 0, 0)).toBe('#000000');
+    expect(rgbToHex(255, 255, 255)).toBe('#ffffff');
+    expect(rgbToHex(1, 2, 3)).toBe('#010203');
+  });
+
+  it('範囲外・未入力・小数は null', () => {
+    expect(rgbToHex(256, 0, 0)).toBeNull();
+    expect(rgbToHex(-1, 0, 0)).toBeNull();
+    expect(rgbToHex(null, 0, 0)).toBeNull();
+    expect(rgbToHex(1.5, 0, 0)).toBeNull();
+  });
+
+  it('HEX を正規化する', () => {
+    expect(normalizeHex('#F00')).toBe('#ff0000');
+    expect(normalizeHex('1971C2')).toBe('#1971c2');
+    expect(normalizeHex('xyz')).toBeNull();
+  });
+});
+
+describe('isValidComponent / formatRgb', () => {
+  it('0〜255 の整数だけ有効', () => {
+    expect(isValidComponent(0)).toBe(true);
+    expect(isValidComponent(255)).toBe(true);
+    expect(isValidComponent(256)).toBe(false);
+    expect(isValidComponent(-1)).toBe(false);
+    expect(isValidComponent(1.5)).toBe(false);
+    expect(isValidComponent(null)).toBe(false);
+    expect(isValidComponent(Number.NaN)).toBe(false);
+  });
+
+  it('rgb() 形式に整える。不正なら —', () => {
+    expect(formatRgb(25, 113, 194)).toBe('rgb(25, 113, 194)');
+    expect(formatRgb(256, 0, 0)).toBe('—');
+    expect(formatRgb(null, 0, 0)).toBe('—');
+  });
+});
