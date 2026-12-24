@@ -1,0 +1,174 @@
+import {
+  Box,
+  Button,
+  Card,
+  Container,
+  Group,
+  MantineProvider,
+  NumberInput,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from '@mantine/core';
+import { useEffect, useState } from 'react';
+import { ResultCard } from './components/ResultCard';
+import { formatRgb, normalizeHex, parseHex, rgbToHex } from './domain/logic';
+import { loadInputs, saveInputs } from './domain/storage';
+import { DEFAULT_INPUTS, type CalcInputs } from './domain/types';
+
+function toNumber(value: number | string): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+export default function App() {
+  const [inputs, setInputs] = useState<CalcInputs>(() => loadInputs());
+  const [copied, setCopied] = useState<string | null>(null);
+
+  useEffect(() => {
+    saveInputs(inputs);
+  }, [inputs]);
+
+  function updateHex(hex: string) {
+    const rgb = parseHex(hex);
+    setInputs((prev) => (rgb ? { hex, ...rgb } : { ...prev, hex }));
+  }
+
+  function updateComponent(key: 'r' | 'g' | 'b') {
+    return (value: number | string) => {
+      setInputs((prev) => {
+        const next = { ...prev, [key]: toNumber(value) };
+        const hex = rgbToHex(next.r, next.g, next.b);
+        return hex ? { ...next, hex } : next;
+      });
+    };
+  }
+
+  async function copy(label: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(label);
+    } catch {
+      setCopied(null);
+    }
+  }
+
+  const normalizedHex = normalizeHex(inputs.hex);
+  const rgbText = formatRgb(inputs.r, inputs.g, inputs.b);
+  const previewColor = normalizedHex ?? '#000000';
+  const hexInvalid = inputs.hex.trim() !== '' && normalizedHex === null;
+  const rgbInvalid = rgbText === '—';
+
+  return (
+    <MantineProvider defaultColorScheme="auto">
+      <Container size="sm" py="xl">
+        <Stack gap="lg">
+          <div>
+            <Title order={1}>色コード変換ツール</Title>
+            <Text c="dimmed">
+              HEX（#rrggbb）と RGB を相互に変換します。入力はブラウザの localStorage
+              に保存され、再訪時に復元されます。
+            </Text>
+          </div>
+
+          <Card withBorder padding="lg">
+            <Stack gap="md">
+              <Title order={2} size="h4">
+                HEX と RGB
+              </Title>
+              <TextInput
+                label="HEX"
+                aria-label="HEX"
+                placeholder="#1971c2"
+                value={inputs.hex}
+                onChange={(event) => updateHex(event.currentTarget.value)}
+                error={hexInvalid ? '#RGB または #RRGGBB 形式で入力してください' : undefined}
+              />
+              <Group grow>
+                <NumberInput
+                  label="R（0〜255）"
+                  aria-label="R"
+                  min={0}
+                  max={255}
+                  allowDecimal={false}
+                  value={inputs.r ?? ''}
+                  onChange={updateComponent('r')}
+                />
+                <NumberInput
+                  label="G（0〜255）"
+                  aria-label="G"
+                  min={0}
+                  max={255}
+                  allowDecimal={false}
+                  value={inputs.g ?? ''}
+                  onChange={updateComponent('g')}
+                />
+                <NumberInput
+                  label="B（0〜255）"
+                  aria-label="B"
+                  min={0}
+                  max={255}
+                  allowDecimal={false}
+                  value={inputs.b ?? ''}
+                  onChange={updateComponent('b')}
+                />
+              </Group>
+              {rgbInvalid && (
+                <Text c="red" size="sm">
+                  RGB は各成分 0〜255 の整数で入力してください
+                </Text>
+              )}
+              <Box
+                aria-label="色プレビュー"
+                style={{
+                  backgroundColor: previewColor,
+                  height: 80,
+                  borderRadius: 8,
+                  border: '1px solid var(--mantine-color-default-border)',
+                }}
+              />
+              <ResultCard
+                label="変換結果"
+                rows={[
+                  { label: 'HEX', value: normalizedHex ?? '—', emphasized: true },
+                  { label: 'RGB', value: rgbText, emphasized: true },
+                ]}
+              />
+              <Group>
+                <Button
+                  variant="default"
+                  disabled={normalizedHex === null}
+                  onClick={() => normalizedHex && copy('HEX', normalizedHex)}
+                >
+                  HEXをコピー
+                </Button>
+                <Button
+                  variant="default"
+                  disabled={rgbInvalid}
+                  onClick={() => copy('RGB', rgbText)}
+                >
+                  RGBをコピー
+                </Button>
+                {copied && (
+                  <Text size="sm" aria-live="polite">
+                    {copied}をコピーしました
+                  </Text>
+                )}
+              </Group>
+            </Stack>
+          </Card>
+
+          <Button
+            variant="default"
+            onClick={() => {
+              setInputs({ ...DEFAULT_INPUTS });
+              setCopied(null);
+            }}
+          >
+            初期値に戻す
+          </Button>
+        </Stack>
+      </Container>
+    </MantineProvider>
+  );
+}

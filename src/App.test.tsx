@@ -1,0 +1,96 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+import { INPUTS_KEY } from './domain/storage';
+
+describe('App', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('初期値（#1971c2）で HEX と RGB を表示する', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { name: '色コード変換ツール' })).toBeInTheDocument();
+    const result = screen.getByLabelText('変換結果');
+    expect(result).toHaveTextContent('#1971c2');
+    expect(result).toHaveTextContent('rgb(25, 113, 194)');
+    expect(screen.getByLabelText('色プレビュー')).toBeInTheDocument();
+  });
+
+  it('HEX を変えると RGB が更新され、入力が保存される', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const hex = screen.getByLabelText('HEX');
+    await user.clear(hex);
+    await user.type(hex, '#ff0000');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(255, 0, 0)');
+    expect(screen.getByLabelText('R')).toHaveValue('255');
+    const saved = JSON.parse(localStorage.getItem(INPUTS_KEY) ?? '{}') as {
+      inputs: { hex: string; r: number };
+    };
+    expect(saved.inputs.hex).toBe('#ff0000');
+    expect(saved.inputs.r).toBe(255);
+  });
+
+  it('短縮形 HEX も変換できる', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const hex = screen.getByLabelText('HEX');
+    await user.clear(hex);
+    await user.type(hex, '#0f0');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('#00ff00');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(0, 255, 0)');
+  });
+
+  it('RGB を変えると HEX が更新される', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const r = screen.getByLabelText('R');
+    await user.clear(r);
+    await user.type(r, '0');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('#0071c2');
+    expect(screen.getByLabelText('HEX')).toHaveValue('#0071c2');
+  });
+
+  it('不正な HEX ではエラーが表示され、結果は — になる', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const hex = screen.getByLabelText('HEX');
+    await user.clear(hex);
+    await user.type(hex, '#xyz');
+    expect(screen.getByText('#RGB または #RRGGBB 形式で入力してください')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'HEXをコピー' })).toBeDisabled();
+  });
+
+  it('保存済みの入力を復元する', () => {
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({ version: 1, inputs: { hex: '#00ff00', r: 0, g: 255, b: 0 } }),
+    );
+    render(<App />);
+    expect(screen.getByLabelText('HEX')).toHaveValue('#00ff00');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(0, 255, 0)');
+  });
+
+  it('HEXをコピーできる', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'HEXをコピー' }));
+    expect(writeText).toHaveBeenCalledWith('#1971c2');
+    expect(await screen.findByText('HEXをコピーしました')).toBeInTheDocument();
+  });
+
+  it('初期値に戻すボタンで入力が初期値に戻る', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const hex = screen.getByLabelText('HEX');
+    await user.clear(hex);
+    await user.type(hex, '#ff0000');
+    await user.click(screen.getByRole('button', { name: '初期値に戻す' }));
+    expect(screen.getByLabelText('HEX')).toHaveValue('#1971c2');
+    expect(screen.getByLabelText('R')).toHaveValue('25');
+  });
+});
