@@ -58,6 +58,7 @@ export default function App() {
   const previewColor = normalizedHex ?? '#000000';
   const hexInvalid = inputs.hex.trim() !== '' && normalizedHex === null;
   const rgbInvalid = rgbText === '—';
+  const rgbEmpty = inputs.r === null && inputs.g === null && inputs.b === null;
 
   return (
     <MantineProvider defaultColorScheme="auto">
@@ -113,7 +114,7 @@ export default function App() {
                   onChange={updateComponent('b')}
                 />
               </Group>
-              {rgbInvalid && (
+              {rgbInvalid && !rgbEmpty && (
                 <Text c="red" size="sm">
                   RGB は各成分 0〜255 の整数で入力してください
                 </Text>

@@ -106,8 +106,11 @@ describe('App', () => {
     expect(screen.getByLabelText('G')).toHaveValue('');
     expect(screen.getByLabelText('B')).toHaveValue('');
     expect(screen.getByRole('button', { name: 'HEXをコピー' })).toBeDisabled();
+    expect(
+      screen.queryByText('RGB は各成分 0〜255 の整数で入力してください'),
+    ).not.toBeInTheDocument();
     const saved = JSON.parse(localStorage.getItem(INPUTS_KEY) ?? '{}') as {
-      inputs: { hex: string; r: number | null };
+      inputs: { hex: string; r: number | null; g: number | null; b: number | null };
     };
     expect(saved.inputs).toEqual({ hex: '', r: null, g: null, b: null });
   });
