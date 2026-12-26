@@ -13,7 +13,15 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { formatHsl, formatRgb, normalizeHex, parseHex, randomRgb, rgbToHex } from './domain/logic';
+import {
+  applyHexCase,
+  formatHsl,
+  formatRgb,
+  normalizeHex,
+  parseHex,
+  randomRgb,
+  rgbToHex,
+} from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { DEFAULT_INPUTS, EMPTY_INPUTS, type CalcInputs } from './domain/types';
 
@@ -24,6 +32,7 @@ function toNumber(value: number | string): number | null {
 export default function App() {
   const [inputs, setInputs] = useState<CalcInputs>(() => loadInputs());
   const [copied, setCopied] = useState<string | null>(null);
+  const [hexUppercase, setHexUppercase] = useState(false);
 
   useEffect(() => {
     saveInputs(inputs);
@@ -39,7 +48,7 @@ export default function App() {
       setInputs((prev) => {
         const next = { ...prev, [key]: toNumber(value) };
         const hex = rgbToHex(next.r, next.g, next.b);
-        return hex ? { ...next, hex } : next;
+        return hex ? { ...next, hex: applyHexCase(hex, hexUppercase) } : next;
       });
     };
   }
@@ -54,6 +63,7 @@ export default function App() {
   }
 
   const normalizedHex = normalizeHex(inputs.hex);
+  const displayHex = normalizedHex ? applyHexCase(normalizedHex, hexUppercase) : null;
   const rgbText = formatRgb(inputs.r, inputs.g, inputs.b);
   const previewColor = normalizedHex ?? '#000000';
   const hexInvalid = inputs.hex.trim() !== '' && normalizedHex === null;
@@ -131,7 +141,7 @@ export default function App() {
               <ResultCard
                 label="変換結果"
                 rows={[
-                  { label: 'HEX', value: normalizedHex ?? '—', emphasized: true },
+                  { label: 'HEX', value: displayHex ?? '—', emphasized: true },
                   { label: 'RGB', value: rgbText, emphasized: true },
                   { label: 'HSL', value: formatHsl(inputs.r, inputs.g, inputs.b) },
                 ]}
@@ -139,8 +149,8 @@ export default function App() {
               <Group>
                 <Button
                   variant="default"
-                  disabled={normalizedHex === null}
-                  onClick={() => normalizedHex && copy('HEX', normalizedHex)}
+                  disabled={displayHex === null}
+                  onClick={() => displayHex && copy('HEX', displayHex)}
                 >
                   HEXをコピー
                 </Button>
@@ -150,6 +160,19 @@ export default function App() {
                   onClick={() => copy('RGB', rgbText)}
                 >
                   RGBをコピー
+                </Button>
+                <Button
+                  variant="default"
+                  onClick={() => {
+                    const next = !hexUppercase;
+                    setHexUppercase(next);
+                    setInputs((prev) => {
+                      const norm = normalizeHex(prev.hex);
+                      return norm ? { ...prev, hex: applyHexCase(norm, next) } : prev;
+                    });
+                  }}
+                >
+                  {hexUppercase ? 'HEXを小文字で表示' : 'HEXを大文字で表示'}
                 </Button>
                 {copied && (
                   <Text size="sm" aria-live="polite">
@@ -165,7 +188,10 @@ export default function App() {
               variant="default"
               onClick={() => {
                 const rgb = randomRgb();
-                setInputs({ hex: rgbToHex(rgb.r, rgb.g, rgb.b)!, ...rgb });
+                setInputs({
+                  hex: applyHexCase(rgbToHex(rgb.r, rgb.g, rgb.b)!, hexUppercase),
+                  ...rgb,
+                });
                 setCopied(null);
               }}
             >

@@ -47,6 +47,11 @@ export function rgbToHex(r: number | null, g: number | null, b: number | null): 
   return `#${part(r)}${part(g)}${part(b)}`;
 }
 
+/** HEX 文字列の大文字・小文字を切り替える（# はそのまま）。 */
+export function applyHexCase(hex: string, uppercase: boolean): string {
+  return uppercase ? hex.toUpperCase() : hex.toLowerCase();
+}
+
 /** HEX を #rrggbb 形式（小文字）に正規化する。不正なら null。 */
 export function normalizeHex(hex: string): string | null {
   const rgb = parseHex(hex);

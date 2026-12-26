@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyHexCase,
   formatHsl,
   formatRgb,
   isValidComponent,
@@ -108,5 +109,13 @@ describe('randomRgb', () => {
   it('乱数が 0 なら黒、1 でも成分は 255 を超えない', () => {
     expect(randomRgb(() => 0)).toEqual({ r: 0, g: 0, b: 0 });
     expect(randomRgb(() => 1)).toEqual({ r: 255, g: 255, b: 255 });
+  });
+});
+
+describe('applyHexCase', () => {
+  it('HEX の大文字・小文字を切り替える', () => {
+    expect(applyHexCase('#1971c2', true)).toBe('#1971C2');
+    expect(applyHexCase('#1971C2', false)).toBe('#1971c2');
+    expect(applyHexCase('#abcdef', true)).toBe('#ABCDEF');
   });
 });

@@ -115,6 +115,25 @@ describe('App', () => {
     expect(saved.inputs).toEqual({ hex: '', r: null, g: null, b: null });
   });
 
+  it('HEXの大文字・小文字を切り替えでき、コピーとRGB編集にも適用される', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'HEXを大文字で表示' }));
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('#1971C2');
+    expect(screen.getByLabelText('HEX')).toHaveValue('#1971C2');
+    await user.click(screen.getByRole('button', { name: 'HEXをコピー' }));
+    expect(writeText).toHaveBeenCalledWith('#1971C2');
+    const r = screen.getByLabelText('R');
+    await user.clear(r);
+    await user.type(r, '0');
+    expect(screen.getByLabelText('HEX')).toHaveValue('#0071C2');
+    await user.click(screen.getByRole('button', { name: 'HEXを小文字で表示' }));
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('#0071c2');
+    expect(screen.getByLabelText('HEX')).toHaveValue('#0071c2');
+  });
+
   it('初期値に戻すボタンで入力が初期値に戻る', async () => {
     const user = userEvent.setup();
     render(<App />);
