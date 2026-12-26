@@ -61,7 +61,7 @@ export function formatHsl(r: number | null, g: number | null, b: number | null):
   let saturation = 0;
   if (diff !== 0) {
     saturation = lightness > 0.5 ? diff / (2 - max - min) : diff / (max + min);
-    if (max === rn) hue = 60 * (((gn - bn) / diff) % 6);
+    if (max === rn) hue = 60 * ((gn - bn) / diff);
     else if (max === gn) hue = 60 * ((bn - rn) / diff + 2);
     else hue = 60 * ((rn - gn) / diff + 4);
     if (hue < 0) hue += 360;

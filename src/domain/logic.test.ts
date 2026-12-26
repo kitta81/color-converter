@@ -75,6 +75,7 @@ describe('formatHsl', () => {
     expect(formatHsl(255, 0, 0)).toBe('hsl(0, 100%, 50%)');
     expect(formatHsl(0, 255, 0)).toBe('hsl(120, 100%, 50%)');
     expect(formatHsl(0, 0, 255)).toBe('hsl(240, 100%, 50%)');
+    expect(formatHsl(255, 0, 255)).toBe('hsl(300, 100%, 50%)');
   });
 
   it('無彩色は色相・彩度が 0 になる', () => {
