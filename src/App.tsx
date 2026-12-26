@@ -13,7 +13,7 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { formatRgb, normalizeHex, parseHex, rgbToHex } from './domain/logic';
+import { formatHsl, formatRgb, normalizeHex, parseHex, rgbToHex } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { DEFAULT_INPUTS, type CalcInputs } from './domain/types';
 
@@ -132,6 +132,7 @@ export default function App() {
                 rows={[
                   { label: 'HEX', value: normalizedHex ?? '—', emphasized: true },
                   { label: 'RGB', value: rgbText, emphasized: true },
+                  { label: 'HSL', value: formatHsl(inputs.r, inputs.g, inputs.b) },
                 ]}
               />
               <Group>
