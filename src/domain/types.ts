@@ -6,6 +6,13 @@ export interface CalcInputs {
   b: number | null;
 }
 
+export const EMPTY_INPUTS: CalcInputs = {
+  hex: '',
+  r: null,
+  g: null,
+  b: null,
+};
+
 export const DEFAULT_INPUTS: CalcInputs = {
   hex: '#1971c2',
   r: 25,
