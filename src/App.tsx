@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
 import { formatHsl, formatRgb, normalizeHex, parseHex, randomRgb, rgbToHex } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
-import { DEFAULT_INPUTS, type CalcInputs } from './domain/types';
+import { DEFAULT_INPUTS, EMPTY_INPUTS, type CalcInputs } from './domain/types';
 
 function toNumber(value: number | string): number | null {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
@@ -169,6 +169,15 @@ export default function App() {
               }}
             >
               ランダムカラー
+            </Button>
+            <Button
+              variant="default"
+              onClick={() => {
+                setInputs({ ...EMPTY_INPUTS });
+                setCopied(null);
+              }}
+            >
+              入力をクリア
             </Button>
             <Button
               variant="default"
