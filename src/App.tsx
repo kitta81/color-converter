@@ -164,7 +164,7 @@ export default function App() {
               variant="default"
               onClick={() => {
                 const rgb = randomRgb();
-                setInputs({ hex: rgbToHex(rgb.r, rgb.g, rgb.b) ?? DEFAULT_INPUTS.hex, ...rgb });
+                setInputs({ hex: rgbToHex(rgb.r, rgb.g, rgb.b)!, ...rgb });
                 setCopied(null);
               }}
             >
