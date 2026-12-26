@@ -166,9 +166,10 @@ export default function App() {
                   onClick={() => {
                     const next = !hexUppercase;
                     setHexUppercase(next);
-                    if (normalizedHex) {
-                      setInputs((prev) => ({ ...prev, hex: applyHexCase(normalizedHex, next) }));
-                    }
+                    setInputs((prev) => {
+                      const norm = normalizeHex(prev.hex);
+                      return norm ? { ...prev, hex: applyHexCase(norm, next) } : prev;
+                    });
                   }}
                 >
                   {hexUppercase ? 'HEXを小文字で表示' : 'HEXを大文字で表示'}
