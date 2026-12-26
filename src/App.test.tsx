@@ -97,6 +97,21 @@ describe('App', () => {
     }
   });
 
+  it('入力をクリアボタンで HEX と RGB が空になり、結果は — になる', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '入力をクリア' }));
+    expect(screen.getByLabelText('HEX')).toHaveValue('');
+    expect(screen.getByLabelText('R')).toHaveValue('');
+    expect(screen.getByLabelText('G')).toHaveValue('');
+    expect(screen.getByLabelText('B')).toHaveValue('');
+    expect(screen.getByRole('button', { name: 'HEXをコピー' })).toBeDisabled();
+    const saved = JSON.parse(localStorage.getItem(INPUTS_KEY) ?? '{}') as {
+      inputs: { hex: string; r: number | null };
+    };
+    expect(saved.inputs).toEqual({ hex: '', r: null, g: null, b: null });
+  });
+
   it('初期値に戻すボタンで入力が初期値に戻る', async () => {
     const user = userEvent.setup();
     render(<App />);
