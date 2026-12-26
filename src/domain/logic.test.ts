@@ -110,3 +110,11 @@ describe('randomRgb', () => {
     expect(randomRgb(() => 1)).toEqual({ r: 255, g: 255, b: 255 });
   });
 });
+
+describe('applyHexCase', () => {
+  it('HEX の大文字・小文字を切り替える', () => {
+    expect(applyHexCase('#1971c2', true)).toBe('#1971C2');
+    expect(applyHexCase('#1971C2', false)).toBe('#1971c2');
+    expect(applyHexCase('#abcdef', true)).toBe('#ABCDEF');
+  });
+});
