@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { formatHsl, formatRgb, isValidComponent, normalizeHex, parseHex, randomRgb, rgbToHex } from './logic';
+import {
+  formatHsl,
+  formatRgb,
+  isValidComponent,
+  normalizeHex,
+  parseHex,
+  randomRgb,
+  rgbToHex,
+} from './logic';
 
 describe('parseHex', () => {
   it('#RRGGBB を RGB に変換する', () => {

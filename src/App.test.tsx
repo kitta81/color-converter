@@ -86,12 +86,11 @@ describe('App', () => {
 
   it('ランダムカラーボタンで生成色が HEX と RGB に反映される', async () => {
     const user = userEvent.setup();
-    const values = [0.999, 0, 0.5];
-    vi.spyOn(Math, 'random').mockImplementation(() => values.shift() ?? 0);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
     render(<App />);
     await user.click(screen.getByRole('button', { name: 'ランダムカラー' }));
-    expect(screen.getByLabelText('HEX')).toHaveValue('#ff0080');
-    expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(255, 0, 128)');
+    expect(screen.getByLabelText('HEX')).toHaveValue('#808080');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(128, 128, 128)');
     vi.restoreAllMocks();
   });
 

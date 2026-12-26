@@ -26,6 +26,15 @@ export function parseHex(hex: string): RgbColor | null {
   return null;
 }
 
+/**
+ * ランダムな RGB 色を生成する。乱数源は差し替え可能（テスト用）。
+ * 乱数が 1 を返しても成分が 255 を超えないよう丸める。
+ */
+export function randomRgb(random: () => number = Math.random): RgbColor {
+  const component = () => Math.min(255, Math.max(0, Math.floor(random() * 256)));
+  return { r: component(), g: component(), b: component() };
+}
+
 /** RGB 成分が 0〜255 の整数かどうか。 */
 export function isValidComponent(value: number | null): value is number {
   return value !== null && Number.isInteger(value) && value >= 0 && value <= 255;

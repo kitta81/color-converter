@@ -13,7 +13,7 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { formatHsl, formatRgb, normalizeHex, parseHex, rgbToHex } from './domain/logic';
+import { formatHsl, formatRgb, normalizeHex, parseHex, randomRgb, rgbToHex } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { DEFAULT_INPUTS, type CalcInputs } from './domain/types';
 
@@ -159,15 +159,27 @@ export default function App() {
             </Stack>
           </Card>
 
-          <Button
-            variant="default"
-            onClick={() => {
-              setInputs({ ...DEFAULT_INPUTS });
-              setCopied(null);
-            }}
-          >
-            初期値に戻す
-          </Button>
+          <Group>
+            <Button
+              variant="default"
+              onClick={() => {
+                const rgb = randomRgb();
+                setInputs({ hex: rgbToHex(rgb.r, rgb.g, rgb.b) ?? DEFAULT_INPUTS.hex, ...rgb });
+                setCopied(null);
+              }}
+            >
+              ランダムカラー
+            </Button>
+            <Button
+              variant="default"
+              onClick={() => {
+                setInputs({ ...DEFAULT_INPUTS });
+                setCopied(null);
+              }}
+            >
+              初期値に戻す
+            </Button>
+          </Group>
         </Stack>
       </Container>
     </MantineProvider>
