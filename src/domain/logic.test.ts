@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatHsl, formatRgb, isValidComponent, normalizeHex, parseHex, rgbToHex } from './logic';
+import { formatHsl, formatRgb, isValidComponent, normalizeHex, parseHex, randomRgb, rgbToHex } from './logic';
 
 describe('parseHex', () => {
   it('#RRGGBB を RGB に変換する', () => {
@@ -88,5 +88,17 @@ describe('formatHsl', () => {
     expect(formatHsl(256, 0, 0)).toBe('—');
     expect(formatHsl(null, 0, 0)).toBe('—');
     expect(formatHsl(1.5, 0, 0)).toBe('—');
+  });
+});
+
+describe('randomRgb', () => {
+  it('乱数源から各成分 0〜255 の色を生成する', () => {
+    const values = [0.999, 0, 0.5];
+    expect(randomRgb(() => values.shift() ?? 0)).toEqual({ r: 255, g: 0, b: 128 });
+  });
+
+  it('乱数が 0 なら黒、1 でも成分は 255 を超えない', () => {
+    expect(randomRgb(() => 0)).toEqual({ r: 0, g: 0, b: 0 });
+    expect(randomRgb(() => 1)).toEqual({ r: 255, g: 255, b: 255 });
   });
 });
