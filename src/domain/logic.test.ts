@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatRgb, isValidComponent, normalizeHex, parseHex, rgbToHex } from './logic';
+import { formatHsl, formatRgb, isValidComponent, normalizeHex, parseHex, rgbToHex } from './logic';
 
 describe('parseHex', () => {
   it('#RRGGBB を RGB に変換する', () => {
@@ -66,5 +66,26 @@ describe('isValidComponent / formatRgb', () => {
     expect(formatRgb(25, 113, 194)).toBe('rgb(25, 113, 194)');
     expect(formatRgb(256, 0, 0)).toBe('—');
     expect(formatRgb(null, 0, 0)).toBe('—');
+  });
+});
+
+describe('formatHsl', () => {
+  it('RGB を hsl(h, s%, l%) 形式に変換する（整数へ四捨五入）', () => {
+    expect(formatHsl(25, 113, 194)).toBe('hsl(209, 77%, 43%)');
+    expect(formatHsl(255, 0, 0)).toBe('hsl(0, 100%, 50%)');
+    expect(formatHsl(0, 255, 0)).toBe('hsl(120, 100%, 50%)');
+    expect(formatHsl(0, 0, 255)).toBe('hsl(240, 100%, 50%)');
+  });
+
+  it('無彩色は色相・彩度が 0 になる', () => {
+    expect(formatHsl(0, 0, 0)).toBe('hsl(0, 0%, 0%)');
+    expect(formatHsl(255, 255, 255)).toBe('hsl(0, 0%, 100%)');
+    expect(formatHsl(128, 128, 128)).toBe('hsl(0, 0%, 50%)');
+  });
+
+  it('不正な成分は —', () => {
+    expect(formatHsl(256, 0, 0)).toBe('—');
+    expect(formatHsl(null, 0, 0)).toBe('—');
+    expect(formatHsl(1.5, 0, 0)).toBe('—');
   });
 });

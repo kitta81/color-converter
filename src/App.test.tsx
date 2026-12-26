@@ -15,6 +15,7 @@ describe('App', () => {
     const result = screen.getByLabelText('変換結果');
     expect(result).toHaveTextContent('#1971c2');
     expect(result).toHaveTextContent('rgb(25, 113, 194)');
+    expect(result).toHaveTextContent('hsl(209, 77%, 43%)');
     expect(screen.getByLabelText('色プレビュー')).toBeInTheDocument();
   });
 
