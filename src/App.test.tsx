@@ -84,6 +84,19 @@ describe('App', () => {
     expect(await screen.findByText('HEXをコピーしました')).toBeInTheDocument();
   });
 
+  it('ランダムカラーボタンで生成色が HEX と RGB に反映される', async () => {
+    const user = userEvent.setup();
+    const spy = vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    try {
+      render(<App />);
+      await user.click(screen.getByRole('button', { name: 'ランダムカラー' }));
+      expect(screen.getByLabelText('HEX')).toHaveValue('#808080');
+      expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(128, 128, 128)');
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it('初期値に戻すボタンで入力が初期値に戻る', async () => {
     const user = userEvent.setup();
     render(<App />);
