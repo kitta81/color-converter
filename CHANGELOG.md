@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.2.0...color-converter-v0.3.0) (2026-12-26)
+
+
+### 新機能
+
+* HEXの大文字・小文字切り替えを追加する ([#14](https://github.com/kitta81/color-converter/issues/14)) ([74e51d5](https://github.com/kitta81/color-converter/commit/74e51d59559182e09c8a7ef55feffcb1016e5957))
+* HSL変換表示を追加する ([#7](https://github.com/kitta81/color-converter/issues/7)) ([cd5fc6c](https://github.com/kitta81/color-converter/commit/cd5fc6ce22a20f62841da41501beb65c7cd37fcc))
+* ランダムカラーボタンを追加する ([#10](https://github.com/kitta81/color-converter/issues/10)) ([a963b40](https://github.com/kitta81/color-converter/commit/a963b4058d846b26d54476c97d9edf010ba76c98))
+* 入力クリアボタンを追加する ([#12](https://github.com/kitta81/color-converter/issues/12)) ([1cff580](https://github.com/kitta81/color-converter/commit/1cff580b45b4e6831e979f746b566a47ca7bffe4))
+
 ## [0.2.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.1.0...color-converter-v0.2.0) (2026-12-24)
 
 
