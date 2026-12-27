@@ -149,7 +149,7 @@ export default function App() {
               <Box
                 aria-label="補色プレビュー"
                 style={{
-                  backgroundColor: complementaryHex ?? '#000000',
+                  backgroundColor: complementaryHex ?? 'transparent',
                   height: 40,
                   borderRadius: 8,
                   border: '1px solid var(--mantine-color-default-border)',
