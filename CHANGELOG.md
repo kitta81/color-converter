@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.3.0...color-converter-v0.4.0) (2026-12-27)
+
+
+### 新機能
+
+* HSV変換を表示する ([#20](https://github.com/kitta81/color-converter/issues/20)) ([5933c93](https://github.com/kitta81/color-converter/commit/5933c9341189acd0c2e990c82d1142fe37882479))
+* 補色を表示する ([#18](https://github.com/kitta81/color-converter/issues/18)) ([3b85ac0](https://github.com/kitta81/color-converter/commit/3b85ac0f608fb7839671e5810b77d6c41d4211a5))
+
 ## [0.3.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.2.0...color-converter-v0.3.0) (2026-12-26)
 
 
