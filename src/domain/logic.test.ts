@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyHexCase,
+  complementaryRgb,
   formatHsl,
   formatRgb,
   isValidComponent,
@@ -117,5 +118,20 @@ describe('applyHexCase', () => {
     expect(applyHexCase('#1971c2', true)).toBe('#1971C2');
     expect(applyHexCase('#1971C2', false)).toBe('#1971c2');
     expect(applyHexCase('#abcdef', true)).toBe('#ABCDEF');
+  });
+});
+
+describe('complementaryRgb', () => {
+  it('色相を180度回した補色を返す', () => {
+    expect(complementaryRgb(255, 0, 0)).toEqual({ r: 0, g: 255, b: 255 });
+    expect(complementaryRgb(25, 113, 194)).toEqual({ r: 194, g: 106, b: 25 });
+  });
+  it('無彩色の補色は自身', () => {
+    expect(complementaryRgb(128, 128, 128)).toEqual({ r: 128, g: 128, b: 128 });
+    expect(complementaryRgb(0, 0, 0)).toEqual({ r: 0, g: 0, b: 0 });
+  });
+  it('不正な成分は null', () => {
+    expect(complementaryRgb(null, 0, 0)).toBeNull();
+    expect(complementaryRgb(256, 0, 0)).toBeNull();
   });
 });

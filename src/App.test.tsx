@@ -16,6 +16,9 @@ describe('App', () => {
     expect(result).toHaveTextContent('#1971c2');
     expect(result).toHaveTextContent('rgb(25, 113, 194)');
     expect(result).toHaveTextContent('hsl(209, 77%, 43%)');
+    expect(result).toHaveTextContent('補色');
+    expect(result).toHaveTextContent('#c26a19');
+    expect(screen.getByLabelText('補色プレビュー')).toBeInTheDocument();
     expect(screen.getByLabelText('色プレビュー')).toBeInTheDocument();
   });
 
