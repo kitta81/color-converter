@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
 import {
   applyHexCase,
+  complementaryRgb,
   formatHsl,
   formatRgb,
   normalizeHex,
@@ -66,6 +67,13 @@ export default function App() {
   const displayHex = normalizedHex ? applyHexCase(normalizedHex, hexUppercase) : null;
   const rgbText = formatRgb(inputs.r, inputs.g, inputs.b);
   const previewColor = normalizedHex ?? '#000000';
+  const complementary = complementaryRgb(inputs.r, inputs.g, inputs.b);
+  const complementaryHex = complementary
+    ? rgbToHex(complementary.r, complementary.g, complementary.b)
+    : null;
+  const displayComplementaryHex = complementaryHex
+    ? applyHexCase(complementaryHex, hexUppercase)
+    : null;
   const hexInvalid = inputs.hex.trim() !== '' && normalizedHex === null;
   const rgbInvalid = rgbText === '—';
   const rgbEmpty = inputs.r === null && inputs.g === null && inputs.b === null;
@@ -138,12 +146,27 @@ export default function App() {
                   border: '1px solid var(--mantine-color-default-border)',
                 }}
               />
+              <Box
+                aria-label="補色プレビュー"
+                style={{
+                  backgroundColor: complementaryHex ?? '#000000',
+                  height: 40,
+                  borderRadius: 8,
+                  border: '1px solid var(--mantine-color-default-border)',
+                }}
+              />
               <ResultCard
                 label="変換結果"
                 rows={[
                   { label: 'HEX', value: displayHex ?? '—', emphasized: true },
                   { label: 'RGB', value: rgbText, emphasized: true },
                   { label: 'HSL', value: formatHsl(inputs.r, inputs.g, inputs.b) },
+                  {
+                    label: '補色',
+                    value: displayComplementaryHex
+                      ? `${displayComplementaryHex} / ${formatRgb(complementary?.r ?? null, complementary?.g ?? null, complementary?.b ?? null)}`
+                      : '—',
+                  },
                 ]}
               />
               <Group>
