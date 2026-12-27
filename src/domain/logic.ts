@@ -88,3 +88,18 @@ export function formatRgb(r: number | null, g: number | null, b: number | null):
   if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return '—';
   return `rgb(${r}, ${g}, ${b})`;
 }
+
+/**
+ * 補色（色相を180度回した色）を返す。不正な成分があれば null。
+ * 最大・最小成分の和から各成分を引くことで、明度・彩度を保ったまま色相だけ反転する。
+ * 無彩色では自身が補色になる。
+ */
+export function complementaryRgb(
+  r: number | null,
+  g: number | null,
+  b: number | null,
+): RgbColor | null {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return null;
+  const sum = Math.max(r, g, b) + Math.min(r, g, b);
+  return { r: sum - r, g: sum - g, b: sum - b };
+}
