@@ -3,6 +3,7 @@ import {
   applyHexCase,
   complementaryRgb,
   formatHsl,
+  formatHsv,
   formatRgb,
   isValidComponent,
   normalizeHex,
@@ -133,5 +134,22 @@ describe('complementaryRgb', () => {
   it('不正な成分は null', () => {
     expect(complementaryRgb(null, 0, 0)).toBeNull();
     expect(complementaryRgb(256, 0, 0)).toBeNull();
+  });
+});
+
+describe('formatHsv', () => {
+  it('RGB を hsv() 形式に変換する', () => {
+    expect(formatHsv(255, 0, 0)).toBe('hsv(0, 100%, 100%)');
+    expect(formatHsv(0, 255, 0)).toBe('hsv(120, 100%, 100%)');
+    expect(formatHsv(25, 113, 194)).toBe('hsv(209, 87%, 76%)');
+  });
+  it('無彩色は色相・彩度0', () => {
+    expect(formatHsv(128, 128, 128)).toBe('hsv(0, 0%, 50%)');
+    expect(formatHsv(0, 0, 0)).toBe('hsv(0, 0%, 0%)');
+    expect(formatHsv(255, 255, 255)).toBe('hsv(0, 0%, 100%)');
+  });
+  it('不正な成分は —', () => {
+    expect(formatHsv(null, 0, 0)).toBe('—');
+    expect(formatHsv(256, 0, 0)).toBe('—');
   });
 });

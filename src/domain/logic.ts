@@ -58,6 +58,15 @@ export function normalizeHex(hex: string): string | null {
   return rgb ? rgbToHex(rgb.r, rgb.g, rgb.b) : null;
 }
 
+function hueDegrees(rn: number, gn: number, bn: number, max: number, diff: number): number {
+  if (diff === 0) return 0;
+  let hue: number;
+  if (max === rn) hue = 60 * ((gn - bn) / diff);
+  else if (max === gn) hue = 60 * ((bn - rn) / diff + 2);
+  else hue = 60 * ((rn - gn) / diff + 4);
+  return hue < 0 ? hue + 360 : hue;
+}
+
 /**
  * RGB を「hsl(h, s%, l%)」形式にする（各値は整数へ四捨五入）。
  * 不正な成分があれば「—」。無彩色では色相・彩度を 0 とする。
@@ -71,14 +80,10 @@ export function formatHsl(r: number | null, g: number | null, b: number | null):
   const min = Math.min(rn, gn, bn);
   const lightness = (max + min) / 2;
   const diff = max - min;
-  let hue = 0;
+  const hue = hueDegrees(rn, gn, bn, max, diff);
   let saturation = 0;
   if (diff !== 0) {
     saturation = lightness > 0.5 ? diff / (2 - max - min) : diff / (max + min);
-    if (max === rn) hue = 60 * ((gn - bn) / diff);
-    else if (max === gn) hue = 60 * ((bn - rn) / diff + 2);
-    else hue = 60 * ((rn - gn) / diff + 4);
-    if (hue < 0) hue += 360;
   }
   return `hsl(${Math.round(hue) % 360}, ${Math.round(saturation * 100)}%, ${Math.round(lightness * 100)}%)`;
 }
@@ -102,4 +107,21 @@ export function complementaryRgb(
   if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return null;
   const sum = Math.max(r, g, b) + Math.min(r, g, b);
   return { r: sum - r, g: sum - g, b: sum - b };
+}
+
+/**
+ * RGB を「hsv(h, s%, v%)」形式にする（各値は整数へ四捨五入）。
+ * 不正な成分があれば「—」。無彩色では色相・彩度を 0 とする。
+ */
+export function formatHsv(r: number | null, g: number | null, b: number | null): string {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return '—';
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const diff = max - min;
+  const hue = hueDegrees(rn, gn, bn, max, diff);
+  const saturation = max === 0 ? 0 : diff / max;
+  return `hsv(${Math.round(hue) % 360}, ${Math.round(saturation * 100)}%, ${Math.round(max * 100)}%)`;
 }

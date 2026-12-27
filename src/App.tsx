@@ -17,6 +17,7 @@ import {
   applyHexCase,
   complementaryRgb,
   formatHsl,
+  formatHsv,
   formatRgb,
   normalizeHex,
   parseHex,
@@ -161,6 +162,7 @@ export default function App() {
                   { label: 'HEX', value: displayHex ?? '—', emphasized: true },
                   { label: 'RGB', value: rgbText, emphasized: true },
                   { label: 'HSL', value: formatHsl(inputs.r, inputs.g, inputs.b) },
+                  { label: 'HSV', value: formatHsv(inputs.r, inputs.g, inputs.b) },
                   {
                     label: '補色',
                     value: displayComplementaryHex
