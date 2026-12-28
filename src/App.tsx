@@ -18,6 +18,7 @@ import {
   applyHexCase,
   complementaryRgb,
   componentPercent,
+  formatCmyk,
   formatHsl,
   formatNearestColorName,
   formatHsv,
@@ -194,6 +195,7 @@ export default function App() {
                   { label: 'RGB', value: rgbText, emphasized: true },
                   { label: 'HSL', value: formatHsl(inputs.r, inputs.g, inputs.b) },
                   { label: 'HSV', value: formatHsv(inputs.r, inputs.g, inputs.b) },
+                  { label: 'CMYK', value: formatCmyk(inputs.r, inputs.g, inputs.b) },
                   {
                     label: '相対輝度',
                     value: formatRelativeLuminance(inputs.r, inputs.g, inputs.b),
