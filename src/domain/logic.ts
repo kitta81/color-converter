@@ -145,3 +145,12 @@ export function formatRelativeLuminance(
   const luminance = 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
   return luminance.toFixed(4);
 }
+
+/**
+ * RGB 成分値（0〜255）をバー表示用の百分率（小数第1位）にする。
+ * 不正な成分があれば null。
+ */
+export function componentPercent(value: number | null): number | null {
+  if (!isValidComponent(value)) return null;
+  return Math.round((value / 255) * 1000) / 10;
+}

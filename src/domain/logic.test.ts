@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyHexCase,
   complementaryRgb,
+  componentPercent,
   formatHsl,
   formatHsv,
   formatRelativeLuminance,
@@ -169,5 +170,22 @@ describe('formatRelativeLuminance', () => {
     expect(formatRelativeLuminance(null, 0, 0)).toBe('—');
     expect(formatRelativeLuminance(256, 0, 0)).toBe('—');
     expect(formatRelativeLuminance(1.5, 0, 0)).toBe('—');
+  });
+});
+
+describe('componentPercent', () => {
+  it('成分値（0〜255）を百分率（小数第1位）にする', () => {
+    expect(componentPercent(0)).toBe(0);
+    expect(componentPercent(255)).toBe(100);
+    expect(componentPercent(25)).toBe(9.8);
+    expect(componentPercent(113)).toBe(44.3);
+    expect(componentPercent(194)).toBe(76.1);
+    expect(componentPercent(128)).toBe(50.2);
+  });
+  it('不正な成分は null', () => {
+    expect(componentPercent(null)).toBeNull();
+    expect(componentPercent(256)).toBeNull();
+    expect(componentPercent(-1)).toBeNull();
+    expect(componentPercent(1.5)).toBeNull();
   });
 });

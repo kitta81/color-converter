@@ -6,6 +6,7 @@ import {
   Group,
   MantineProvider,
   NumberInput,
+  Progress,
   Stack,
   Text,
   TextInput,
@@ -16,6 +17,7 @@ import { ResultCard } from './components/ResultCard';
 import {
   applyHexCase,
   complementaryRgb,
+  componentPercent,
   formatHsl,
   formatHsv,
   formatRelativeLuminance,
@@ -139,6 +141,33 @@ export default function App() {
                   RGB は各成分 0〜255 の整数で入力してください
                 </Text>
               )}
+              <Stack gap={4} aria-label="RGB成分バー">
+                {(
+                  [
+                    { label: 'R', value: inputs.r, color: 'red' },
+                    { label: 'G', value: inputs.g, color: 'green' },
+                    { label: 'B', value: inputs.b, color: 'blue' },
+                  ] as const
+                ).map(({ label, value, color }) => {
+                  const percent = componentPercent(value);
+                  return (
+                    <Group key={label} gap="xs" wrap="nowrap">
+                      <Text size="sm" w={16}>
+                        {label}
+                      </Text>
+                      <Progress
+                        value={percent ?? 0}
+                        color={color}
+                        aria-label={`${label}成分バー`}
+                        style={{ flex: 1 }}
+                      />
+                      <Text size="sm" w={36} ta="right">
+                        {percent === null ? '—' : value}
+                      </Text>
+                    </Group>
+                  );
+                })}
+              </Stack>
               <Box
                 aria-label="色プレビュー"
                 style={{
