@@ -125,3 +125,23 @@ export function formatHsv(r: number | null, g: number | null, b: number | null):
   const saturation = max === 0 ? 0 : diff / max;
   return `hsv(${Math.round(hue) % 360}, ${Math.round(saturation * 100)}%, ${Math.round(max * 100)}%)`;
 }
+
+/** sRGB 成分（0〜255）を線形化する（WCAG 2.x の相対輝度定義）。 */
+function linearize(component: number): number {
+  const srgb = component / 255;
+  return srgb <= 0.03928 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+}
+
+/**
+ * WCAG 2.x の相対輝度 L = 0.2126R + 0.7152G + 0.0722B（R・G・B は線形化後）を
+ * 小数第4位まで表示する。不正な成分があれば「—」。
+ */
+export function formatRelativeLuminance(
+  r: number | null,
+  g: number | null,
+  b: number | null,
+): string {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return '—';
+  const luminance = 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+  return luminance.toFixed(4);
+}

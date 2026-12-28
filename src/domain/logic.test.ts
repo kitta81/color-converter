@@ -4,6 +4,7 @@ import {
   complementaryRgb,
   formatHsl,
   formatHsv,
+  formatRelativeLuminance,
   formatRgb,
   isValidComponent,
   normalizeHex,
@@ -151,5 +152,22 @@ describe('formatHsv', () => {
   it('不正な成分は —', () => {
     expect(formatHsv(null, 0, 0)).toBe('—');
     expect(formatHsv(256, 0, 0)).toBe('—');
+  });
+});
+
+describe('formatRelativeLuminance', () => {
+  it('WCAG の相対輝度を小数第4位まで表示する', () => {
+    expect(formatRelativeLuminance(0, 0, 0)).toBe('0.0000');
+    expect(formatRelativeLuminance(255, 255, 255)).toBe('1.0000');
+    expect(formatRelativeLuminance(255, 0, 0)).toBe('0.2126');
+    expect(formatRelativeLuminance(0, 255, 0)).toBe('0.7152');
+    expect(formatRelativeLuminance(0, 0, 255)).toBe('0.0722');
+    expect(formatRelativeLuminance(25, 113, 194)).toBe('0.1591');
+    expect(formatRelativeLuminance(128, 128, 128)).toBe('0.2159');
+  });
+  it('不正な成分は —', () => {
+    expect(formatRelativeLuminance(null, 0, 0)).toBe('—');
+    expect(formatRelativeLuminance(256, 0, 0)).toBe('—');
+    expect(formatRelativeLuminance(1.5, 0, 0)).toBe('—');
   });
 });

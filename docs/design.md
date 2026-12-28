@@ -13,7 +13,7 @@
 
 - `src/main.tsx` / `src/App.tsx`: エントリポイントと画面全体
 - `src/domain/types.ts`: 型定義（変換入力 `CalcInputs` と初期値）
-- `src/domain/logic.ts`: 純粋関数（HEX解析 `parseHex`、RGB→HEX `rgbToHex`、HSL/HSV表示整形 `formatHsl` / `formatHsv`、補色 `complementaryRgb`、ランダム色生成 `randomRgb`、大小変換 `applyHexCase`、正規化・表示整形）
+- `src/domain/logic.ts`: 純粋関数（HEX解析 `parseHex`、RGB→HEX `rgbToHex`、HSL/HSV表示整形 `formatHsl` / `formatHsv`、補色 `complementaryRgb`、相対輝度 `formatRelativeLuminance`、ランダム色生成 `randomRgb`、大小変換 `applyHexCase`、正規化・表示整形）
 - `src/domain/storage.ts`: localStorage への入力の保存・読み込み
 - `src/components/ResultCard.tsx`: 変換結果の表示部品（ラベルと値の行）
 - テストは対象モジュールの隣に同居させる

@@ -19,6 +19,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('HSV');
     expect(result).toHaveTextContent('hsv(209, 87%, 76%)');
     expect(result).toHaveTextContent('補色');
+    expect(result).toHaveTextContent('相対輝度');
+    expect(result).toHaveTextContent('0.1591');
     expect(result).toHaveTextContent('#c26a19');
     expect(screen.getByLabelText('補色プレビュー')).toBeInTheDocument();
     expect(screen.getByLabelText('色プレビュー')).toBeInTheDocument();
