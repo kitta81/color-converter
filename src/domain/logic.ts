@@ -290,3 +290,15 @@ export function formatCmyk(r: number | null, g: number | null, b: number | null)
   const percent = (value: number) => `${Math.round(value * 100)}%`;
   return `cmyk(${percent(c)}, ${percent(m)}, ${percent(y)}, ${percent(k)})`;
 }
+
+/**
+ * RGB を短縮 HEX「#rgb」形式にする（小文字）。
+ * 各成分が同じ桁の繰り返し（17の倍数）でない色は「短縮不可」、
+ * 不正な成分があれば「—」。
+ */
+export function formatShortHex(r: number | null, g: number | null, b: number | null): string {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return '—';
+  if (r % 17 !== 0 || g % 17 !== 0 || b % 17 !== 0) return '短縮不可';
+  const digit = (value: number) => (value / 17).toString(16);
+  return `#${digit(r)}${digit(g)}${digit(b)}`;
+}

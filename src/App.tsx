@@ -24,6 +24,7 @@ import {
   formatHsv,
   formatRelativeLuminance,
   formatRgb,
+  formatShortHex,
   normalizeHex,
   parseHex,
   randomRgb,
@@ -72,6 +73,10 @@ export default function App() {
   const normalizedHex = normalizeHex(inputs.hex);
   const displayHex = normalizedHex ? applyHexCase(normalizedHex, hexUppercase) : null;
   const rgbText = formatRgb(inputs.r, inputs.g, inputs.b);
+  const shortHex = formatShortHex(inputs.r, inputs.g, inputs.b);
+  const displayShortHex = shortHex.startsWith('#')
+    ? applyHexCase(shortHex, hexUppercase)
+    : shortHex;
   const previewColor = normalizedHex ?? '#000000';
   const complementary = complementaryRgb(inputs.r, inputs.g, inputs.b);
   const complementaryHex = complementary
@@ -193,6 +198,7 @@ export default function App() {
                 rows={[
                   { label: 'HEX', value: displayHex ?? '—', emphasized: true },
                   { label: 'RGB', value: rgbText, emphasized: true },
+                  { label: '短縮HEX', value: displayShortHex },
                   { label: 'HSL', value: formatHsl(inputs.r, inputs.g, inputs.b) },
                   { label: 'HSV', value: formatHsv(inputs.r, inputs.g, inputs.b) },
                   { label: 'CMYK', value: formatCmyk(inputs.r, inputs.g, inputs.b) },
