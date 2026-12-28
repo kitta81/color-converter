@@ -20,6 +20,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('hsv(209, 87%, 76%)');
     expect(result).toHaveTextContent('補色');
     expect(result).toHaveTextContent('相対輝度');
+    expect(result).toHaveTextContent('色名（近似）');
+    expect(result).toHaveTextContent('ロイヤルブルー（royalblue #4169e1）');
     expect(result).toHaveTextContent('0.1591');
     expect(result).toHaveTextContent('#c26a19');
     expect(screen.getByLabelText('補色プレビュー')).toBeInTheDocument();

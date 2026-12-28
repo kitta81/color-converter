@@ -19,6 +19,7 @@ import {
   complementaryRgb,
   componentPercent,
   formatHsl,
+  formatNearestColorName,
   formatHsv,
   formatRelativeLuminance,
   formatRgb,
@@ -196,6 +197,10 @@ export default function App() {
                   {
                     label: '相対輝度',
                     value: formatRelativeLuminance(inputs.r, inputs.g, inputs.b),
+                  },
+                  {
+                    label: '色名（近似）',
+                    value: formatNearestColorName(inputs.r, inputs.g, inputs.b),
                   },
                   {
                     label: '補色',

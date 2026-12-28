@@ -4,10 +4,13 @@ import {
   complementaryRgb,
   componentPercent,
   formatHsl,
+  formatNearestColorName,
   formatHsv,
   formatRelativeLuminance,
   formatRgb,
   isValidComponent,
+  NAMED_COLORS,
+  nearestColorName,
   normalizeHex,
   parseHex,
   randomRgb,
@@ -187,5 +190,35 @@ describe('componentPercent', () => {
     expect(componentPercent(256)).toBeNull();
     expect(componentPercent(-1)).toBeNull();
     expect(componentPercent(1.5)).toBeNull();
+  });
+});
+
+describe('nearestColorName / formatNearestColorName', () => {
+  it('辞書の代表色と完全一致すればその色名を返す', () => {
+    expect(nearestColorName(255, 0, 0)).toEqual({ ja: '赤', en: 'red', hex: '#ff0000' });
+    expect(nearestColorName(0, 0, 255)?.ja).toBe('青');
+    expect(nearestColorName(128, 128, 128)?.ja).toBe('グレー');
+    expect(formatNearestColorName(255, 165, 0)).toBe('オレンジ（orange #ffa500）');
+  });
+
+  it('近い色は CIELAB 距離で最も近い色名に近似する', () => {
+    expect(nearestColorName(250, 10, 10)?.ja).toBe('赤');
+    expect(nearestColorName(10, 10, 240)?.ja).toBe('青');
+    // 初期値 #1971c2 はロイヤルブルーが最も近い
+    expect(formatNearestColorName(25, 113, 194)).toBe('ロイヤルブルー（royalblue #4169e1）');
+  });
+
+  it('辞書の全色が自身を最近傍として返す（重複・到達不能な色がない）', () => {
+    for (const named of NAMED_COLORS) {
+      const rgb = parseHex(named.hex);
+      expect(rgb).not.toBeNull();
+      expect(nearestColorName(rgb?.r ?? null, rgb?.g ?? null, rgb?.b ?? null)?.en).toBe(named.en);
+    }
+  });
+
+  it('不正な成分は null / —', () => {
+    expect(nearestColorName(null, 0, 0)).toBeNull();
+    expect(nearestColorName(256, 0, 0)).toBeNull();
+    expect(formatNearestColorName(1.5, 0, 0)).toBe('—');
   });
 });

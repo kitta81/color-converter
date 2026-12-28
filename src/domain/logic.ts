@@ -154,3 +154,120 @@ export function componentPercent(value: number | null): number | null {
   if (!isValidComponent(value)) return null;
   return Math.round((value / 255) * 1000) / 10;
 }
+
+export interface NamedColor {
+  /** 日本語の色名 */
+  ja: string;
+  /** 英語の色名（CSS の名前付き色） */
+  en: string;
+  /** 代表色の HEX（#rrggbb、小文字） */
+  hex: string;
+}
+
+/**
+ * 色名辞書。CSS の名前付き色から日常的に使う 36 色を選び、
+ * 日本語名・英語名・代表 HEX を内蔵する（外部依存を持たないため）。
+ */
+export const NAMED_COLORS: NamedColor[] = [
+  { ja: '黒', en: 'black', hex: '#000000' },
+  { ja: '白', en: 'white', hex: '#ffffff' },
+  { ja: '赤', en: 'red', hex: '#ff0000' },
+  { ja: '緑', en: 'green', hex: '#008000' },
+  { ja: '青', en: 'blue', hex: '#0000ff' },
+  { ja: '黄', en: 'yellow', hex: '#ffff00' },
+  { ja: 'シアン', en: 'cyan', hex: '#00ffff' },
+  { ja: 'マゼンタ', en: 'magenta', hex: '#ff00ff' },
+  { ja: 'グレー', en: 'gray', hex: '#808080' },
+  { ja: '銀', en: 'silver', hex: '#c0c0c0' },
+  { ja: '栗色', en: 'maroon', hex: '#800000' },
+  { ja: 'オリーブ', en: 'olive', hex: '#808000' },
+  { ja: '紺', en: 'navy', hex: '#000080' },
+  { ja: '紫', en: 'purple', hex: '#800080' },
+  { ja: 'ティール', en: 'teal', hex: '#008080' },
+  { ja: 'オレンジ', en: 'orange', hex: '#ffa500' },
+  { ja: 'ピンク', en: 'pink', hex: '#ffc0cb' },
+  { ja: '茶色', en: 'brown', hex: '#a52a2a' },
+  { ja: '水色', en: 'skyblue', hex: '#87ceeb' },
+  { ja: '黄緑', en: 'limegreen', hex: '#32cd32' },
+  { ja: 'ベージュ', en: 'beige', hex: '#f5f5dc' },
+  { ja: '金', en: 'gold', hex: '#ffd700' },
+  { ja: 'インディゴ', en: 'indigo', hex: '#4b0082' },
+  { ja: 'コーラル', en: 'coral', hex: '#ff7f50' },
+  { ja: 'サーモン', en: 'salmon', hex: '#fa8072' },
+  { ja: 'カーキ', en: 'khaki', hex: '#f0e68c' },
+  { ja: 'ラベンダー', en: 'lavender', hex: '#e6e6fa' },
+  { ja: 'ターコイズ', en: 'turquoise', hex: '#40e0d0' },
+  { ja: 'アイボリー', en: 'ivory', hex: '#fffff0' },
+  { ja: 'クリムゾン', en: 'crimson', hex: '#dc143c' },
+  { ja: 'トマト', en: 'tomato', hex: '#ff6347' },
+  { ja: 'ロイヤルブルー', en: 'royalblue', hex: '#4169e1' },
+  { ja: 'フォレストグリーン', en: 'forestgreen', hex: '#228b22' },
+  { ja: 'チョコレート', en: 'chocolate', hex: '#d2691e' },
+  { ja: 'スレートグレー', en: 'slategray', hex: '#708090' },
+  { ja: 'ホットピンク', en: 'hotpink', hex: '#ff69b4' },
+];
+
+/** sRGB 成分（0〜255）を線形化する（IEC 61966-2-1 の区分。WCAG 用の linearize とは閾値が異なる）。 */
+function linearizeSrgb(component: number): number {
+  const srgb = component / 255;
+  return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+}
+
+interface LabColor {
+  l: number;
+  a: number;
+  b: number;
+}
+
+/** RGB を CIELAB（D65）へ変換する。 */
+function rgbToLab(color: RgbColor): LabColor {
+  const r = linearizeSrgb(color.r);
+  const g = linearizeSrgb(color.g);
+  const b = linearizeSrgb(color.b);
+  // sRGB (D65) → XYZ、白色点 Xn=0.95047, Yn=1, Zn=1.08883 で正規化
+  const x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+  const y = r * 0.2126 + g * 0.7152 + b * 0.0722;
+  const z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const fx = f(x);
+  const fy = f(y);
+  const fz = f(z);
+  return { l: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+}
+
+/**
+ * 最も近い色名を返す。不正な成分があれば null。
+ * 距離は CIELAB 空間のユークリッド距離（Delta E, CIE76）で測り、
+ * 知覚に近い近似にする。同点の場合は辞書の先頭側を優先する。
+ */
+export function nearestColorName(
+  r: number | null,
+  g: number | null,
+  b: number | null,
+): NamedColor | null {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return null;
+  const target = rgbToLab({ r, g, b });
+  let best: NamedColor | null = null;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const named of NAMED_COLORS) {
+    const rgb = parseHex(named.hex);
+    if (!rgb) continue;
+    const lab = rgbToLab(rgb);
+    const distance = Math.hypot(target.l - lab.l, target.a - lab.a, target.b - lab.b);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = named;
+    }
+  }
+  return best;
+}
+
+/** 近似色名を「青（blue #0000ff）」形式にする。不正な成分があれば「—」。 */
+export function formatNearestColorName(
+  r: number | null,
+  g: number | null,
+  b: number | null,
+): string {
+  const named = nearestColorName(r, g, b);
+  return named ? `${named.ja}（${named.en} ${named.hex}）` : '—';
+}
