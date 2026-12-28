@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.6.0...color-converter-v0.7.0) (2026-12-28)
+
+
+### 新機能
+
+* CMYK変換表示を追加 ([#30](https://github.com/kitta81/color-converter/issues/30)) ([1883c1b](https://github.com/kitta81/color-converter/commit/1883c1b3bb5e0ddf77465f5c4777b72b151b0fe6))
+* 短縮HEX表示を追加 ([#33](https://github.com/kitta81/color-converter/issues/33)) ([a198782](https://github.com/kitta81/color-converter/commit/a19878208a1b7fd08454b43f83de39a45f368529))
+
 ## [0.6.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.5.0...color-converter-v0.6.0) (2026-12-28)
 
 
