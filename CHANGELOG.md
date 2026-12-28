@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.5.0...color-converter-v0.6.0) (2026-12-28)
+
+
+### 新機能
+
+* 色名の近似表示を追加する ([#27](https://github.com/kitta81/color-converter/issues/27)) ([3d43a94](https://github.com/kitta81/color-converter/commit/3d43a941b1e243f57822e6224916bd5f329d4da4))
+
 ## [0.5.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.4.0...color-converter-v0.5.0) (2026-12-28)
 
 
