@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.4.0...color-converter-v0.5.0) (2026-12-28)
+
+
+### 新機能
+
+* RGB各成分のバーを表示する ([#25](https://github.com/kitta81/color-converter/issues/25)) ([dd12492](https://github.com/kitta81/color-converter/commit/dd1249270f0ca7d8da86f68d86e90e0a5a140bb8))
+* 相対輝度（WCAG定義）を変換結果に表示する ([#23](https://github.com/kitta81/color-converter/issues/23)) ([1a0cb96](https://github.com/kitta81/color-converter/commit/1a0cb961d47ebcb2b9daf5d80e49fa352c54a9d1))
+
 ## [0.4.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.3.0...color-converter-v0.4.0) (2026-12-27)
 
 
