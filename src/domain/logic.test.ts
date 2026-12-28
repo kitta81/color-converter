@@ -9,6 +9,7 @@ import {
   formatHsv,
   formatRelativeLuminance,
   formatRgb,
+  formatShortHex,
   isValidComponent,
   NAMED_COLORS,
   nearestColorName,
@@ -239,5 +240,24 @@ describe('formatCmyk', () => {
     expect(formatCmyk(256, 0, 0)).toBe('—');
     expect(formatCmyk(null, 0, 0)).toBe('—');
     expect(formatCmyk(1.5, 0, 0)).toBe('—');
+  });
+});
+
+describe('formatShortHex', () => {
+  it('各成分が同じ桁の繰り返しなら #rgb に短縮する', () => {
+    expect(formatShortHex(255, 0, 0)).toBe('#f00');
+    expect(formatShortHex(0, 170, 187)).toBe('#0ab');
+    expect(formatShortHex(255, 255, 255)).toBe('#fff');
+    expect(formatShortHex(0, 0, 0)).toBe('#000');
+  });
+
+  it('短縮できない色は「短縮不可」', () => {
+    expect(formatShortHex(25, 113, 194)).toBe('短縮不可');
+    expect(formatShortHex(255, 0, 1)).toBe('短縮不可');
+  });
+
+  it('不正な成分は —', () => {
+    expect(formatShortHex(256, 0, 0)).toBe('—');
+    expect(formatShortHex(null, 0, 0)).toBe('—');
   });
 });

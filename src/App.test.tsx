@@ -20,6 +20,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('hsv(209, 87%, 76%)');
     expect(result).toHaveTextContent('CMYK');
     expect(result).toHaveTextContent('cmyk(87%, 42%, 0%, 24%)');
+    expect(result).toHaveTextContent('短縮HEX');
+    expect(result).toHaveTextContent('短縮不可');
     expect(result).toHaveTextContent('補色');
     expect(result).toHaveTextContent('相対輝度');
     expect(result).toHaveTextContent('色名（近似）');
@@ -52,6 +54,9 @@ describe('App', () => {
     await user.clear(hex);
     await user.type(hex, '#0f0');
     expect(screen.getByLabelText('変換結果')).toHaveTextContent('#00ff00');
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('#0f0');
+    await user.click(screen.getByRole('button', { name: 'HEXを大文字で表示' }));
+    expect(screen.getByLabelText('変換結果')).toHaveTextContent('#0F0');
     expect(screen.getByLabelText('変換結果')).toHaveTextContent('rgb(0, 255, 0)');
   });
 
