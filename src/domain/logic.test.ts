@@ -3,6 +3,7 @@ import {
   applyHexCase,
   complementaryRgb,
   componentPercent,
+  formatCmyk,
   formatHsl,
   formatNearestColorName,
   formatHsv,
@@ -220,5 +221,23 @@ describe('nearestColorName / formatNearestColorName', () => {
     expect(nearestColorName(null, 0, 0)).toBeNull();
     expect(nearestColorName(256, 0, 0)).toBeNull();
     expect(formatNearestColorName(1.5, 0, 0)).toBe('—');
+  });
+});
+
+describe('formatCmyk', () => {
+  it('RGB を cmyk(c%, m%, y%, k%) 形式に変換する（整数へ四捨五入）', () => {
+    expect(formatCmyk(255, 0, 0)).toBe('cmyk(0%, 100%, 100%, 0%)');
+    expect(formatCmyk(25, 113, 194)).toBe('cmyk(87%, 42%, 0%, 24%)');
+    expect(formatCmyk(255, 255, 255)).toBe('cmyk(0%, 0%, 0%, 0%)');
+  });
+
+  it('黒は K 100% で他は 0% になる（ゼロ除算しない）', () => {
+    expect(formatCmyk(0, 0, 0)).toBe('cmyk(0%, 0%, 0%, 100%)');
+  });
+
+  it('不正な成分は —', () => {
+    expect(formatCmyk(256, 0, 0)).toBe('—');
+    expect(formatCmyk(null, 0, 0)).toBe('—');
+    expect(formatCmyk(1.5, 0, 0)).toBe('—');
   });
 });
