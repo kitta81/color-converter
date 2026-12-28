@@ -281,11 +281,12 @@ export function formatCmyk(r: number | null, g: number | null, b: number | null)
   const rn = r / 255;
   const gn = g / 255;
   const bn = b / 255;
-  const k = 1 - Math.max(rn, gn, bn);
-  if (k === 1) return 'cmyk(0%, 0%, 0%, 100%)';
-  const c = (1 - rn - k) / (1 - k);
-  const m = (1 - gn - k) / (1 - k);
-  const y = (1 - bn - k) / (1 - k);
+  const max = Math.max(rn, gn, bn);
+  if (max === 0) return 'cmyk(0%, 0%, 0%, 100%)';
+  const c = 1 - rn / max;
+  const m = 1 - gn / max;
+  const y = 1 - bn / max;
+  const k = 1 - max;
   const percent = (value: number) => `${Math.round(value * 100)}%`;
   return `cmyk(${percent(c)}, ${percent(m)}, ${percent(y)}, ${percent(k)})`;
 }
