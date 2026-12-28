@@ -18,6 +18,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('hsl(209, 77%, 43%)');
     expect(result).toHaveTextContent('HSV');
     expect(result).toHaveTextContent('hsv(209, 87%, 76%)');
+    expect(result).toHaveTextContent('CMYK');
+    expect(result).toHaveTextContent('cmyk(87%, 42%, 0%, 24%)');
     expect(result).toHaveTextContent('補色');
     expect(result).toHaveTextContent('相対輝度');
     expect(result).toHaveTextContent('色名（近似）');

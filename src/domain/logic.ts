@@ -271,3 +271,22 @@ export function formatNearestColorName(
   const named = nearestColorName(r, g, b);
   return named ? `${named.ja}（${named.en} ${named.hex}）` : '—';
 }
+
+/**
+ * RGB を「cmyk(c%, m%, y%, k%)」形式にする（各値は整数へ四捨五入）。
+ * 不正な成分があれば「—」。黒では K を 100%、他を 0% としゼロ除算を避ける。
+ */
+export function formatCmyk(r: number | null, g: number | null, b: number | null): string {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return '—';
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  if (max === 0) return 'cmyk(0%, 0%, 0%, 100%)';
+  const c = 1 - rn / max;
+  const m = 1 - gn / max;
+  const y = 1 - bn / max;
+  const k = 1 - max;
+  const percent = (value: number) => `${Math.round(value * 100)}%`;
+  return `cmyk(${percent(c)}, ${percent(m)}, ${percent(y)}, ${percent(k)})`;
+}
