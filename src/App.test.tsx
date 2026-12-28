@@ -152,3 +152,39 @@ describe('App', () => {
     expect(screen.getByLabelText('R')).toHaveValue('25');
   });
 });
+
+describe('RGB成分バー', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('初期値の各成分に対応する長さのバーを表示する', () => {
+    render(<App />);
+    expect(screen.getByRole('progressbar', { name: 'R成分バー' })).toHaveAttribute(
+      'aria-valuenow',
+      '9.8',
+    );
+    expect(screen.getByRole('progressbar', { name: 'G成分バー' })).toHaveAttribute(
+      'aria-valuenow',
+      '44.3',
+    );
+    expect(screen.getByRole('progressbar', { name: 'B成分バー' })).toHaveAttribute(
+      'aria-valuenow',
+      '76.1',
+    );
+    const bars = screen.getByLabelText('RGB成分バー');
+    expect(bars).toHaveTextContent('25');
+    expect(bars).toHaveTextContent('113');
+    expect(bars).toHaveTextContent('194');
+  });
+
+  it('入力をクリアするとバーは空になり値は — になる', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '入力をクリア' }));
+    for (const name of ['R成分バー', 'G成分バー', 'B成分バー']) {
+      expect(screen.getByRole('progressbar', { name })).toHaveAttribute('aria-valuenow', '0');
+    }
+    expect(screen.getByLabelText('RGB成分バー')).toHaveTextContent('—');
+  });
+});
