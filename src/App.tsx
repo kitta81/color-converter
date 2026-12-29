@@ -25,6 +25,7 @@ import {
   formatRelativeLuminance,
   formatRgb,
   formatShortHex,
+  invertedRgb,
   normalizeHex,
   parseHex,
   randomRgb,
@@ -85,6 +86,9 @@ export default function App() {
   const displayComplementaryHex = complementaryHex
     ? applyHexCase(complementaryHex, hexUppercase)
     : null;
+  const inverted = invertedRgb(inputs.r, inputs.g, inputs.b);
+  const invertedHex = inverted ? rgbToHex(inverted.r, inverted.g, inverted.b) : null;
+  const displayInvertedHex = invertedHex ? applyHexCase(invertedHex, hexUppercase) : null;
   const hexInvalid = inputs.hex.trim() !== '' && normalizedHex === null;
   const rgbInvalid = rgbText === '—';
   const rgbEmpty = inputs.r === null && inputs.g === null && inputs.b === null;
@@ -193,6 +197,15 @@ export default function App() {
                   border: '1px solid var(--mantine-color-default-border)',
                 }}
               />
+              <Box
+                aria-label="反転色プレビュー"
+                style={{
+                  backgroundColor: invertedHex ?? 'transparent',
+                  height: 40,
+                  borderRadius: 8,
+                  border: '1px solid var(--mantine-color-default-border)',
+                }}
+              />
               <ResultCard
                 label="変換結果"
                 rows={[
@@ -214,6 +227,12 @@ export default function App() {
                     label: '補色',
                     value: displayComplementaryHex
                       ? `${displayComplementaryHex} / ${formatRgb(complementary?.r ?? null, complementary?.g ?? null, complementary?.b ?? null)}`
+                      : '—',
+                  },
+                  {
+                    label: '反転色',
+                    value: displayInvertedHex
+                      ? `${displayInvertedHex} / ${formatRgb(inverted?.r ?? null, inverted?.g ?? null, inverted?.b ?? null)}`
                       : '—',
                   },
                 ]}
