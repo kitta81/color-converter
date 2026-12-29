@@ -28,6 +28,9 @@ describe('App', () => {
     expect(result).toHaveTextContent('ロイヤルブルー（royalblue #4169e1）');
     expect(result).toHaveTextContent('0.1591');
     expect(result).toHaveTextContent('#c26a19');
+    expect(result).toHaveTextContent('反転色');
+    expect(result).toHaveTextContent('#e68e3d / rgb(230, 142, 61)');
+    expect(screen.getByLabelText('反転色プレビュー')).toBeInTheDocument();
     expect(screen.getByLabelText('補色プレビュー')).toBeInTheDocument();
     expect(screen.getByLabelText('色プレビュー')).toBeInTheDocument();
   });

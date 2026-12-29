@@ -110,6 +110,15 @@ export function complementaryRgb(
 }
 
 /**
+ * 反転色（各成分を 255 から引いた色）を返す。不正な成分があれば null。
+ * 補色（色相を180度回した色）とは異なり、明度も反転する。
+ */
+export function invertedRgb(r: number | null, g: number | null, b: number | null): RgbColor | null {
+  if (!isValidComponent(r) || !isValidComponent(g) || !isValidComponent(b)) return null;
+  return { r: 255 - r, g: 255 - g, b: 255 - b };
+}
+
+/**
  * RGB を「hsv(h, s%, v%)」形式にする（各値は整数へ四捨五入）。
  * 不正な成分があれば「—」。無彩色では色相・彩度を 0 とする。
  */

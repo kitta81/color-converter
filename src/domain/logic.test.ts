@@ -10,6 +10,7 @@ import {
   formatRelativeLuminance,
   formatRgb,
   formatShortHex,
+  invertedRgb,
   isValidComponent,
   NAMED_COLORS,
   nearestColorName,
@@ -141,6 +142,18 @@ describe('complementaryRgb', () => {
   it('不正な成分は null', () => {
     expect(complementaryRgb(null, 0, 0)).toBeNull();
     expect(complementaryRgb(256, 0, 0)).toBeNull();
+  });
+});
+
+describe('invertedRgb', () => {
+  it('各成分を255から引いた反転色を返す', () => {
+    expect(invertedRgb(25, 113, 194)).toEqual({ r: 230, g: 142, b: 61 });
+    expect(invertedRgb(0, 255, 128)).toEqual({ r: 255, g: 0, b: 127 });
+  });
+  it('不正な成分は null', () => {
+    expect(invertedRgb(null, 0, 0)).toBeNull();
+    expect(invertedRgb(256, 0, 0)).toBeNull();
+    expect(invertedRgb(1.5, 0, 0)).toBeNull();
   });
 });
 
