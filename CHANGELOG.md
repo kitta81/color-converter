@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.7.0...color-converter-v0.8.0) (2026-12-29)
+
+
+### 新機能
+
+* 反転色を表示する ([#35](https://github.com/kitta81/color-converter/issues/35)) ([e88b134](https://github.com/kitta81/color-converter/commit/e88b1343febf93a79a1202c2a2b5116f4999c426))
+
 ## [0.7.0](https://github.com/kitta81/color-converter/compare/color-converter-v0.6.0...color-converter-v0.7.0) (2026-12-28)
 
 
